@@ -1,0 +1,18 @@
+Describing basics of git commands below, 
+git branch branchname - to create a new branch
+git switch branchname - to switch inbetween branches
+git switch -c branchname - to create & switch to new branch at a time
+pull request flow
+git checkout -b feature branchname
+git add .
+git commit -m "commit msg"
+git push origin featurebranchname -- push the feature branch to github
+
+create a pull request (PR)
+open a pull request to propose merging our changes
+Team review on the pull request
+Merge happens once the pull request accepts
+
+git clone url - gets the current project replica
+git push - sends local commits to github project
+git pull -- gets the latest changes into our local
