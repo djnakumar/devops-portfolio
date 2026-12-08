@@ -1,0 +1,14 @@
+Will drop simple commands we use day to day
+
+pwd #shows present working directory
+ls -ltr #list in detailed way for each list the files in detail, including the file name, file type, and folder name.
+lists directory contents in long format (-l), sorted by modification time (-t), and displayed in reverse order (-r), meaning the oldest files appear first and the newest last.
+mkdir #creates a directory
+cp #copies the file or directory
+mv #helps with moving the file or directory & as well for renaming the file or directory
+cat #The cat command in Linux displays, creates, and concatenates files, letting you view content, merge files, and write new files directly from the terminal.
+grep( Global Regular Expression Print) #searches for patterns (text or regular expressions) in files and prints matching lines. Its basic syntax is grep [options] pattern [file...], and it supports features like case‑insensitive search (-i), whole‑word match (-w), line numbers (-n), and recursive search (-r).
+ps -ef #displays a snapshot of currently running processes, showing details such as PID, user, CPU/memory usage, and command name. Common forms include ps, ps -ef, and ps aux, each providing different levels of detail
+df -h #displays disk usage of all mounted filesystems in a human‑readable format (KB, MB, GB), showing columns such as Size, Used, Avail, Use%, and Mounted on.
+
+10 examples for with deatiled input.
