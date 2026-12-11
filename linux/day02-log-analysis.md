@@ -16,7 +16,7 @@ sed 's/ERROR/ERR/g' app.log
 <!-- with the help of this cmd we can filter the specific word which are in sequence & display it -->
 awk '{print $1}' app.log
 
-<!-- first sort will display the output in alpabetic order, second uniq -c displays number of words repeated, 3rd sorn -n displays in ascending order & lastly r is reverse order. -->
+<!-- first sort will display the output in alpabetic order, second uniq -c displays number of words repeated, 3rd sort -n displays in ascending order & lastly r is reverse order. -->
 awk '{print $1}' app.log | sort | uniq -c | sort -nr
 
 <!-- can use sort -u for ignoring duplicates -->
@@ -52,3 +52,9 @@ $ awk '{print $6}' access.log | sort -u
 $ wc -l access.log
 500 access.log
 
+top ten ips cmd
+
+awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -10
+
+this is for appending data from stderr to std out but it should be from out.log to 2>&1
+out.log 2>&1
