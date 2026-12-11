@@ -27,3 +27,28 @@ sort -u
 <!-- random log file creation cmd -->
 
 for i in $(seq 1 500); do echo "10.0.0.$((RANDOM%10)) - - [06/Dec/2026] GET /api/$((RANDOM%5)) $([ $((RANDOM%4)) -eq 0 ] && echo 500 || echo 200)"; done > access.log
+
+
+------------------------------------------------------------------------------------
+
+$ awk '{print $1}' access.log | sort -nr | uniq -c |head -5
+     39 10.0.0.9
+     57 10.0.0.8
+     51 10.0.0.7
+     54 10.0.0.6
+     55 10.0.0.5
+
+
+$ grep -c "500$" access.log
+135
+
+$ awk '{print $6}' access.log | sort -u
+/api/0
+/api/1
+/api/2
+/api/3
+/api/4
+
+$ wc -l access.log
+500 access.log
+
