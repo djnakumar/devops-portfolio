@@ -22,3 +22,8 @@ awk '{print $1}' app.log | sort | uniq -c | sort -nr
 <!-- can use sort -u for ignoring duplicates -->
 
 sort -u
+
+
+<!-- random log file creation cmd -->
+
+for i in $(seq 1 500); do echo "10.0.0.$((RANDOM%10)) - - [06/Dec/2026] GET /api/$((RANDOM%5)) $([ $((RANDOM%4)) -eq 0 ] && echo 500 || echo 200)"; done > access.log
