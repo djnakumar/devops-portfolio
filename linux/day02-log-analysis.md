@@ -1,0 +1,24 @@
+<!-- usage of GREP cmd in linux -->
+
+
+<!-- This cmd is direct & simple way of finding the word you are filtering out  -->
+grep ERROR app.log 
+
+<!-- This coomand with the help of -c we can get the no of matches for the word we are searching in file. -->
+grep -c ERROR app.log
+
+<!-- this cmd helps to search case sensitive words either in caps or small -->
+grep -i warning app.log
+
+<!-- sed cmd used for replace a word with respect to our input, this willl replace all the words in the file -->
+sed 's/ERROR/ERR/g' app.log
+
+<!-- with the help of this cmd we can filter the specific word which are in sequence & display it -->
+awk '{print $1}' app.log
+
+<!-- first sort will display the output in alpabetic order, second uniq -c displays number of words repeated, 3rd sorn -n displays in ascending order & lastly r is reverse order. -->
+awk '{print $1}' app.log | sort | uniq -c | sort -nr
+
+<!-- can use sort -u for ignoring duplicates -->
+
+sort -u
