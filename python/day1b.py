@@ -57,3 +57,47 @@ print(f'{name} cpu is {cpu}%')
 if cpu > 80:
     print('HIGH')
 else: print('OK')
+
+
+---------------------------------------------------------------------------------------------------
+# covered the list, dict, and for loops'
+#list & for loop
+name = "Servers"
+cpu = "which is above the threshold for"
+instances = ["ec2sys","hadoopsys","bigops"]
+for i in instances:
+    print(f"{name} cpu utilization {cpu} {i}")
+
+#dict & for loop
+stats = {"name": "ecsuser", "memory": 300}
+print(list(stats.values()))
+for key, value in stats.items():
+    print(key, "=", value)
+
+# covered the function, tuple, and set
+
+# Function: a reusable block of code
+
+def is_over(value, limit):
+    return value > limit
+print(is_over(300, 256))
+print(is_over(100, 256))
+
+# Tuple: a list that cannot be changed
+point = ("ec2sys", 8080)
+print(point[0], point[1])
+
+
+# Set: a collection with no duplicates, Use a set to get unique items, such as the unique IPs in a log.
+hosts = {"ec2sys", "hadoopsys", "ec2sys"}
+print(hosts)
+print(len(hosts))
+
+
+Quick comparison
+
+Type	Brackets	Ordered	Can change	Duplicates
+list	[ ]	yes	yes	allowed
+tuple	( )	yes	no	allowed
+set	{ }	no	yes	removed
+dict	{k: v}	yes	yes	keys must be unique
