@@ -59,7 +59,8 @@ if cpu > 80:
 else: print('OK')
 
 
----------------------------------------------------------------------------------------------------
+################################################################################################
+
 # covered the list, dict, and for loops'
 #list & for loop
 name = "Servers"
@@ -93,11 +94,12 @@ hosts = {"ec2sys", "hadoopsys", "ec2sys"}
 print(hosts)
 print(len(hosts))
 
-
-Quick comparison
-
-Type	Brackets	Ordered	Can change	Duplicates
-list	[ ]	yes	yes	allowed
-tuple	( )	yes	no	allowed
-set	{ }	no	yes	removed
-dict	{k: v}	yes	yes	keys must be unique
+##
+#Quick comparison
+#
+#Type	Brackets	Ordered	Can change	Duplicates
+#list	[ ]	yes	yes	allowed
+#tuple	( )	yes	no	allowed
+#set	{ }	no	yes	removed
+#dict	{k: v}	yes	yes	keys must be unique
+##
