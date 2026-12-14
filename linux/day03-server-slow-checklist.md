@@ -81,7 +81,7 @@ root@ubuntu:~$ du -sh ~/* 2>/dev/null --- which folders are big
 
 
 
-root@ubuntu:~$ vmstat 1 5   =----CPU, memory, IO over 5 seconds
+root@ubuntu:~$ vmstat 1 5   ----CPU, memory, IO over 5 seconds
 procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
  r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
  2  0      0 1056088  44524 555076    0    0   153    22  265    3  5  5 90  0  0  0
@@ -93,7 +93,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu----
 
 
 
- root@ubuntu:~$ ss -tulpn  --listening ports
+root@ubuntu:~$ ss -tulpn  --listening ports
 Netid    State     Recv-Q    Send-Q                              Local Address:Port          Peer Address:Port    Process                                                                                                           
 udp      UNCONN    0         0                                      127.0.0.54:53                 0.0.0.0:*        users:(("systemd-resolve",pid=1211,fd=16))                                                                       
 udp      UNCONN    0         0                                   127.0.0.53%lo:53                 0.0.0.0:*        users:(("systemd-resolve",pid=1211,fd=14))                                                                       
@@ -115,3 +115,27 @@ content-length: 220
 x-xss-protection: 0
 x-frame-options: SAMEORIGIN
 alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+
+
+
+
+
+The server is slow: what do you check first, and in what order?
+
+Slow server order. A better order is:
+
+uptime ---(load average)
+top ---(CPU, and the wa value for IO wait)
+free -m ---(memory, which you didn't mention)
+df -h and df -i ---(disk space and inodes)
+vmstat 1 5 ---(CPU, memory and IO together)
+ss -tulpn ---(network and ports), then logs with tail -f
+
+du isn't a first check. It only helps after df shows which disk is full. ps -ef is useful, but top already shows the busiest processes.
+
+
+du vs df. Right idea. To be complete: a deleted file stays on disk while a process still has it open. Find it with lsof | grep deleted, then restart that process to free the space. Also check df -i, because a disk can be "full" from running out of inodes.
+
+
+practical rule: try kill -15 first, and use -9 only if the process won't exit, because -9 skips cleanup.
