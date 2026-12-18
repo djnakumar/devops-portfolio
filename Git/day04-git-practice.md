@@ -190,3 +190,47 @@ Paste this graph into `git/day04-git-practice.md` with those three notes.
 - **resolving a conflict:** correct. Add the finishing step, which depends on the situation: after `git add`, use `git commit` for a merge, or `git rebase --continue` for a rebase. Then run the tests before you push.
 
 **Finish Day 4**
+
+how cherry pick works
+cherry-pick used when we need to similar changes commited in another branch into our required branch, we use it in these situations when we dont need to merge the whole branch instead we merge the specific commit.
+
+git log --oneline -1 --> reflects last commit id
+example: 0b008da (HEAD -> hotfix) hotfix: add fix
+
+git switch main
+git cherry-pick HASH
+example: git cherry-pick 0b008da
+
+graph after cherry-pick
+
+ git log --oneline --graph --all
+* b38fea7 (HEAD -> main) hotfix: add fix
+| * 0b008da (hotfix) hotfix: add fix
+|/
+| * be0e09d (tag: v0.1) Revert "wip"
+| * c92ef1d (feature-b) wip
+| * 1111ca9 b1
+|/
+* c85b54f main update
+*   9a55a90 resolve conflict
+|\
+| * d462c16 (feature-a) feature-a change
+* | 35606a9 main change
+|/
+* 007515a first commit
+
+--soft removes the commit but keeps your changes staged
+echo "temp" >> notes.txt
+git commit -am "temp"
+git reset --soft HEAD~1
+
+
+--hard removes the commit and discards the changes. Only use it on commits you haven't pushed, because it can lose work.
+git commit -m "temp again"
+git reset --hard HEAD~1
+git status
+
+When do you use cherry-pick? (apply one specific commit, for example a hotfix, to another branch)
+Trunk-based vs GitFlow? 
+trunk-based: short-lived branches merged to main often, with feature flags. 
+GitFlow: long-lived develop and release branches, heavier but suits scheduled releases
