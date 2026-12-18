@@ -157,3 +157,36 @@ $ git log --oneline --graph --all
 * | 35606a9 main change
 |/
 * 007515a first commit
+
+
+
+
+
+-----------------------------------------------------------------------------------------
+
+merge - merges two branches
+rebase- during merge conflicts we use rebase to commit the main branch changes & later commit the feature changes & can work from there.
+git revert we use for reverting a commit that already pused
+git fetch downloads updates from the remote without modifying our current working directory
+git pull performs a git fetch followed by an automatic merge (or rebase) into your current branch.
+resolve a comflict - first check with git status for which files have not yet merged & now open the file & remove the conflict markers as it shows <, >, = now save the changes & move this to stage & commit & push the changes.
+
+Your graph and your answers are mostly right. One answer needs correcting.
+
+**Reading your graph**
+
+- The diamond (`9a55a90 resolve conflict`, with `feature-a` and `main change` joining) is the merge. Both histories are kept.
+- `feature-b` is a straight line sitting on top of `main update`. That is what rebase does.
+- The `v0.1` tag landed on the revert commit, which is on `feature-b`, because that was your current branch when you tagged. Tags go on whatever commit you're on.
+
+Paste this graph into `git/day04-git-practice.md` with those three notes.
+
+**Your answers**
+
+- **merge:** correct. Add that it creates a merge commit and keeps both histories, so you get the diamond you see above.
+- **rebase:** this one is not right. Rebase isn't something you use *during* merge conflicts. It's an **alternative to merging**. It replays your branch's commits on top of another branch (here, `feature-b` on top of `main`), so the history becomes a straight line. Conflicts can happen in a rebase too. The rule for the interview: never rebase a branch others already pulled, because it rewrites history.
+- **revert:** correct. Add that it creates a **new** commit that undoes the old one, so history is kept and it's safe on shared branches. `reset --hard` rewrites history and needs a force push.
+- **fetch vs pull:** correct. More precisely, fetch updates your remote-tracking branches (like `origin/main`) and leaves your own branch and files untouched.
+- **resolving a conflict:** correct. Add the finishing step, which depends on the situation: after `git add`, use `git commit` for a merge, or `git rebase --continue` for a rebase. Then run the tests before you push.
+
+**Finish Day 4**
