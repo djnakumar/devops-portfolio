@@ -140,3 +140,17 @@ touch test.log
 
 checks for changes
 git status
+
+graph
+
+$ git log --oneline --graph --all
+* be0e09d (tag: v0.1) Revert "wip"
+* c92ef1d (HEAD -> feature-b) wip
+* 1111ca9 b1
+* c85b54f (main) main update
+*   9a55a90 resolve conflict
+|\
+| * d462c16 (feature-a) feature-a change
+* | 35606a9 main change
+|/
+* 007515a first commit
