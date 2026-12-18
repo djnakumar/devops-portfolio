@@ -110,7 +110,6 @@ git reset rewrites history and removes commits.
 creates a lightweight tag named v0.1 pointing to the commit you’re currently on
 What this tag means
 It marks a specific point in your project’s history.
-
 It’s not automatically pushed to the remote.
 It doesn’t include metadata like a message or annotation (that would require -a)
 git tag v0.1
@@ -140,6 +139,10 @@ touch test.log
 
 checks for changes
 git status
+
+git fetch - downloads updates from the remote without modifying our current working directory
+git pull - performs a git fetch followed by an automatic merge (or rebase) into your current branch.
+
 
 graph
 
