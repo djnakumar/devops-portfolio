@@ -17,6 +17,11 @@ print(f"{status}: {pct:.1f}% used, {free_gb:.1f} GB free")
 status, pct, free_gb = check_disk("C:\\", 5)
 print(f"{status}: {pct:.1f}% used, {free_gb:.1f} GB free")
 
+#output
+#$ py disk_check.py
+#OK: 33.2% used, 316.7 GB free
+#ALERT: 33.2% used, 316.7 GB free
+
 
 ##sample script to Run
 
@@ -30,3 +35,14 @@ print(f"{status}: {pct:.1f}% used, {free_gb:.1f} GB free")
 #    print("ALERT")
 #else:
 #    print("OK")
+
+#output
+#$ py disk_check.py
+#Disk used: 33.4%
+#OK
+
+#import shutil brings in a built-in module that can read disk information.
+#shutil.disk_usage(...) returns three numbers (in bytes). Python unpacks them into total, used and free.
+#used / total * 100 turns them into a percentage.
+#{pct:.1f} prints it with one decimal place.
+#if pct > 80 is the same decision your shell script made, written in Python.
