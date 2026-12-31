@@ -100,9 +100,13 @@ If `docker rm` is skipped, running `--name web` again fails with "container name
 
 Change the last line of the Dockerfile to `CMD ["python", "nope.py"]`, rebuild, and run.
 
+$ docker logs web
+python: can't open file '/app/nope.py': [Errno 2] No such file or directory
+
 - Expected: the container starts and exits immediately. `docker ps -a` shows `Exited (2)`. `docker logs web` shows Python cannot open `nope.py`. Exit code 2 is Python reporting a missing file.
-- What I saw: _(fill in: exact status, exit code, and log message)_
-- How I debugged it: _(fill in: the commands I used)_
+- What I saw: Exited (2) 33 seconds ago, Exited (2), python: can't open file '/app/nope.py': [Errno 2] No such file or directory
+
+- How I debugged it: docker ps -a and docker logs web
 - Fix: restore `CMD ["python", "app.py"]`, rebuild, run again.
 
 ### Failure 2: wrong port mapping
@@ -110,7 +114,11 @@ Change the last line of the Dockerfile to `CMD ["python", "nope.py"]`, rebuild, 
 Run with `-p 8080:5001`.
 
 - Expected: the container is `Up`, but `curl http://localhost:8080` fails, because nothing listens on 5001 inside the container.
-- What I saw: _(fill in)_
+- What I saw: $ curl http://localhost:8080
+curl: (52) Empty reply from server
+
+stop the old container & remove it & correct the port & run the conatiner with the aligned port
+
 - Fix: map to the port the app really uses, `-p 8080:5000`.
 
 ## Troubleshooting notes
